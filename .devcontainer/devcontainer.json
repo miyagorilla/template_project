@@ -1,0 +1,10 @@
+{
+    "name": "My Project Dev",
+    "build": {
+        "dockerfile": "../Dockerfile",
+        "target": "dev"  // ここがキモや。VS Codeはこのステージで止まる。
+    },
+    "customizations": {
+        "vscode": { "extensions": ["ms-vscode.cpptools"] }
+    }
+}
