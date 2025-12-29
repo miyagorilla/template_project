@@ -1,6 +1,12 @@
-# --- Stage 1: dev (開発環境) ---
+# --- Stage 1: dev ---
 FROM mcr.microsoft.com/devcontainers/base:debian AS dev
-RUN apt-get update && apt-get install -y build-essential cmake gdb
+
+# コンパイラはこっちに入れる
+RUN apt-get update && apt-get install -y \
+    gcc-aarch64-linux-gnu \
+    g++-aarch64-linux-gnu \
+    qemu-user-static \  
+    && rm -rf /var/lib/apt/lists/*
 
 # --- Stage 2: builder (ビルド作業用) ---
 FROM dev AS builder

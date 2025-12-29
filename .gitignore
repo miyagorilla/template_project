@@ -1,0 +1,5 @@
+*.o
+hello-arm
+hello-arm-static
+.vscode/
+build/
